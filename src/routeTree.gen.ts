@@ -10,33 +10,287 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteRouteImport } from './routes/app/route'
+import { Route as PlatformRouteRouteImport } from './routes/platform/route'
+import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppAnalyticsRouteImport } from './routes/app/analytics'
+import { Route as AppAppointmentsRouteImport } from './routes/app/appointments'
+import { Route as AppFinanceRouteImport } from './routes/app/finance'
+import { Route as AppIntegrationsRouteImport } from './routes/app/integrations'
+import { Route as AppInteropRouteImport } from './routes/app/interop'
+import { Route as AppLabRouteImport } from './routes/app/lab'
+import { Route as AppNursingRouteImport } from './routes/app/nursing'
+import { Route as AppPharmacyRouteImport } from './routes/app/pharmacy'
+import { Route as AppSettingsRouteImport } from './routes/app/settings'
+import { Route as AppTelevisitRouteImport } from './routes/app/televisit'
+import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformPlansRouteImport } from './routes/platform/plans'
+import { Route as PlatformRevenueRouteImport } from './routes/platform/revenue'
+import { Route as PlatformSystemRouteImport } from './routes/platform/system'
+import { Route as AppPatientsIndexRouteImport } from './routes/app/patients/index'
+import { Route as AppPatientsIdRouteImport } from './routes/app/patients/$id'
+import { Route as PlatformHospitalsIndexRouteImport } from './routes/platform/hospitals/index'
+import { Route as PlatformHospitalsIdRouteImport } from './routes/platform/hospitals/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformRouteRoute = PlatformRouteRouteImport.update({
+  id: '/platform',
+  path: '/platform',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppAppointmentsRoute = AppAppointmentsRouteImport.update({
+  id: '/appointments',
+  path: '/appointments',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppFinanceRoute = AppFinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppIntegrationsRoute = AppIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppInteropRoute = AppInteropRouteImport.update({
+  id: '/interop',
+  path: '/interop',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppLabRoute = AppLabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppNursingRoute = AppNursingRouteImport.update({
+  id: '/nursing',
+  path: '/nursing',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPharmacyRoute = AppPharmacyRouteImport.update({
+  id: '/pharmacy',
+  path: '/pharmacy',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppTelevisitRoute = AppTelevisitRouteImport.update({
+  id: '/televisit',
+  path: '/televisit',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const PlatformIndexRoute = PlatformIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const PlatformPlansRoute = PlatformPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const PlatformRevenueRoute = PlatformRevenueRouteImport.update({
+  id: '/revenue',
+  path: '/revenue',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const PlatformSystemRoute = PlatformSystemRouteImport.update({
+  id: '/system',
+  path: '/system',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const AppPatientsIndexRoute = AppPatientsIndexRouteImport.update({
+  id: '/patients/',
+  path: '/patients/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPatientsIdRoute = AppPatientsIdRouteImport.update({
+  id: '/patients/$id',
+  path: '/patients/$id',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const PlatformHospitalsIndexRoute = PlatformHospitalsIndexRouteImport.update({
+  id: '/hospitals/',
+  path: '/hospitals/',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
+const PlatformHospitalsIdRoute = PlatformHospitalsIdRouteImport.update({
+  id: '/hospitals/$id',
+  path: '/hospitals/$id',
+  getParentRoute: () => PlatformRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteRouteWithChildren
+  '/platform': typeof PlatformRouteRouteWithChildren
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/appointments': typeof AppAppointmentsRoute
+  '/app/finance': typeof AppFinanceRoute
+  '/app/integrations': typeof AppIntegrationsRoute
+  '/app/interop': typeof AppInteropRoute
+  '/app/lab': typeof AppLabRoute
+  '/app/nursing': typeof AppNursingRoute
+  '/app/pharmacy': typeof AppPharmacyRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/televisit': typeof AppTelevisitRoute
+  '/platform/plans': typeof PlatformPlansRoute
+  '/platform/revenue': typeof PlatformRevenueRoute
+  '/platform/system': typeof PlatformSystemRoute
+  '/app/': typeof AppIndexRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/app/patients/$id': typeof AppPatientsIdRoute
+  '/platform/hospitals/$id': typeof PlatformHospitalsIdRoute
+  '/app/patients/': typeof AppPatientsIndexRoute
+  '/platform/hospitals/': typeof PlatformHospitalsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/appointments': typeof AppAppointmentsRoute
+  '/app/finance': typeof AppFinanceRoute
+  '/app/integrations': typeof AppIntegrationsRoute
+  '/app/interop': typeof AppInteropRoute
+  '/app/lab': typeof AppLabRoute
+  '/app/nursing': typeof AppNursingRoute
+  '/app/pharmacy': typeof AppPharmacyRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/televisit': typeof AppTelevisitRoute
+  '/platform/plans': typeof PlatformPlansRoute
+  '/platform/revenue': typeof PlatformRevenueRoute
+  '/platform/system': typeof PlatformSystemRoute
+  '/app': typeof AppIndexRoute
+  '/platform': typeof PlatformIndexRoute
+  '/app/patients/$id': typeof AppPatientsIdRoute
+  '/platform/hospitals/$id': typeof PlatformHospitalsIdRoute
+  '/app/patients': typeof AppPatientsIndexRoute
+  '/platform/hospitals': typeof PlatformHospitalsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteRouteWithChildren
+  '/platform': typeof PlatformRouteRouteWithChildren
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/appointments': typeof AppAppointmentsRoute
+  '/app/finance': typeof AppFinanceRoute
+  '/app/integrations': typeof AppIntegrationsRoute
+  '/app/interop': typeof AppInteropRoute
+  '/app/lab': typeof AppLabRoute
+  '/app/nursing': typeof AppNursingRoute
+  '/app/pharmacy': typeof AppPharmacyRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/televisit': typeof AppTelevisitRoute
+  '/platform/plans': typeof PlatformPlansRoute
+  '/platform/revenue': typeof PlatformRevenueRoute
+  '/platform/system': typeof PlatformSystemRoute
+  '/app/': typeof AppIndexRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/app/patients/$id': typeof AppPatientsIdRoute
+  '/platform/hospitals/$id': typeof PlatformHospitalsIdRoute
+  '/app/patients/': typeof AppPatientsIndexRoute
+  '/platform/hospitals/': typeof PlatformHospitalsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/platform'
+    | '/app/analytics'
+    | '/app/appointments'
+    | '/app/finance'
+    | '/app/integrations'
+    | '/app/interop'
+    | '/app/lab'
+    | '/app/nursing'
+    | '/app/pharmacy'
+    | '/app/settings'
+    | '/app/televisit'
+    | '/platform/plans'
+    | '/platform/revenue'
+    | '/platform/system'
+    | '/app/'
+    | '/platform/'
+    | '/app/patients/$id'
+    | '/platform/hospitals/$id'
+    | '/app/patients/'
+    | '/platform/hospitals/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/app/analytics'
+    | '/app/appointments'
+    | '/app/finance'
+    | '/app/integrations'
+    | '/app/interop'
+    | '/app/lab'
+    | '/app/nursing'
+    | '/app/pharmacy'
+    | '/app/settings'
+    | '/app/televisit'
+    | '/platform/plans'
+    | '/platform/revenue'
+    | '/platform/system'
+    | '/app'
+    | '/platform'
+    | '/app/patients/$id'
+    | '/platform/hospitals/$id'
+    | '/app/patients'
+    | '/platform/hospitals'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/platform'
+    | '/app/analytics'
+    | '/app/appointments'
+    | '/app/finance'
+    | '/app/integrations'
+    | '/app/interop'
+    | '/app/lab'
+    | '/app/nursing'
+    | '/app/pharmacy'
+    | '/app/settings'
+    | '/app/televisit'
+    | '/platform/plans'
+    | '/platform/revenue'
+    | '/platform/system'
+    | '/app/'
+    | '/platform/'
+    | '/app/patients/$id'
+    | '/platform/hospitals/$id'
+    | '/app/patients/'
+    | '/platform/hospitals/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRouteRoute: typeof AppRouteRouteWithChildren
+  PlatformRouteRoute: typeof PlatformRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +302,218 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform': {
+      id: '/platform'
+      path: '/platform'
+      fullPath: '/platform'
+      preLoaderRoute: typeof PlatformRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/analytics': {
+      id: '/app/analytics'
+      path: '/analytics'
+      fullPath: '/app/analytics'
+      preLoaderRoute: typeof AppAnalyticsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/appointments': {
+      id: '/app/appointments'
+      path: '/appointments'
+      fullPath: '/app/appointments'
+      preLoaderRoute: typeof AppAppointmentsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/finance': {
+      id: '/app/finance'
+      path: '/finance'
+      fullPath: '/app/finance'
+      preLoaderRoute: typeof AppFinanceRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/integrations': {
+      id: '/app/integrations'
+      path: '/integrations'
+      fullPath: '/app/integrations'
+      preLoaderRoute: typeof AppIntegrationsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/interop': {
+      id: '/app/interop'
+      path: '/interop'
+      fullPath: '/app/interop'
+      preLoaderRoute: typeof AppInteropRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/lab': {
+      id: '/app/lab'
+      path: '/lab'
+      fullPath: '/app/lab'
+      preLoaderRoute: typeof AppLabRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/nursing': {
+      id: '/app/nursing'
+      path: '/nursing'
+      fullPath: '/app/nursing'
+      preLoaderRoute: typeof AppNursingRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/pharmacy': {
+      id: '/app/pharmacy'
+      path: '/pharmacy'
+      fullPath: '/app/pharmacy'
+      preLoaderRoute: typeof AppPharmacyRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/televisit': {
+      id: '/app/televisit'
+      path: '/televisit'
+      fullPath: '/app/televisit'
+      preLoaderRoute: typeof AppTelevisitRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/platform/': {
+      id: '/platform/'
+      path: '/'
+      fullPath: '/platform/'
+      preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/platform/plans': {
+      id: '/platform/plans'
+      path: '/plans'
+      fullPath: '/platform/plans'
+      preLoaderRoute: typeof PlatformPlansRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/platform/revenue': {
+      id: '/platform/revenue'
+      path: '/revenue'
+      fullPath: '/platform/revenue'
+      preLoaderRoute: typeof PlatformRevenueRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/platform/system': {
+      id: '/platform/system'
+      path: '/system'
+      fullPath: '/platform/system'
+      preLoaderRoute: typeof PlatformSystemRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/app/patients/': {
+      id: '/app/patients/'
+      path: '/patients'
+      fullPath: '/app/patients/'
+      preLoaderRoute: typeof AppPatientsIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/patients/$id': {
+      id: '/app/patients/$id'
+      path: '/patients/$id'
+      fullPath: '/app/patients/$id'
+      preLoaderRoute: typeof AppPatientsIdRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/platform/hospitals/': {
+      id: '/platform/hospitals/'
+      path: '/hospitals'
+      fullPath: '/platform/hospitals/'
+      preLoaderRoute: typeof PlatformHospitalsIndexRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
+    '/platform/hospitals/$id': {
+      id: '/platform/hospitals/$id'
+      path: '/hospitals/$id'
+      fullPath: '/platform/hospitals/$id'
+      preLoaderRoute: typeof PlatformHospitalsIdRouteImport
+      parentRoute: typeof PlatformRouteRoute
+    }
   }
 }
 
+interface AppRouteRouteChildren {
+  AppAnalyticsRoute: typeof AppAnalyticsRoute
+  AppAppointmentsRoute: typeof AppAppointmentsRoute
+  AppFinanceRoute: typeof AppFinanceRoute
+  AppIntegrationsRoute: typeof AppIntegrationsRoute
+  AppInteropRoute: typeof AppInteropRoute
+  AppLabRoute: typeof AppLabRoute
+  AppNursingRoute: typeof AppNursingRoute
+  AppPharmacyRoute: typeof AppPharmacyRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppTelevisitRoute: typeof AppTelevisitRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppPatientsIdRoute: typeof AppPatientsIdRoute
+  AppPatientsIndexRoute: typeof AppPatientsIndexRoute
+}
+
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppAnalyticsRoute: AppAnalyticsRoute,
+  AppAppointmentsRoute: AppAppointmentsRoute,
+  AppFinanceRoute: AppFinanceRoute,
+  AppIntegrationsRoute: AppIntegrationsRoute,
+  AppInteropRoute: AppInteropRoute,
+  AppLabRoute: AppLabRoute,
+  AppNursingRoute: AppNursingRoute,
+  AppPharmacyRoute: AppPharmacyRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppTelevisitRoute: AppTelevisitRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppPatientsIdRoute: AppPatientsIdRoute,
+  AppPatientsIndexRoute: AppPatientsIndexRoute,
+}
+
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
+)
+
+interface PlatformRouteRouteChildren {
+  PlatformPlansRoute: typeof PlatformPlansRoute
+  PlatformRevenueRoute: typeof PlatformRevenueRoute
+  PlatformSystemRoute: typeof PlatformSystemRoute
+  PlatformIndexRoute: typeof PlatformIndexRoute
+  PlatformHospitalsIdRoute: typeof PlatformHospitalsIdRoute
+  PlatformHospitalsIndexRoute: typeof PlatformHospitalsIndexRoute
+}
+
+const PlatformRouteRouteChildren: PlatformRouteRouteChildren = {
+  PlatformPlansRoute: PlatformPlansRoute,
+  PlatformRevenueRoute: PlatformRevenueRoute,
+  PlatformSystemRoute: PlatformSystemRoute,
+  PlatformIndexRoute: PlatformIndexRoute,
+  PlatformHospitalsIdRoute: PlatformHospitalsIdRoute,
+  PlatformHospitalsIndexRoute: PlatformHospitalsIndexRoute,
+}
+
+const PlatformRouteRouteWithChildren = PlatformRouteRoute._addFileChildren(
+  PlatformRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRouteRoute: AppRouteRouteWithChildren,
+  PlatformRouteRoute: PlatformRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

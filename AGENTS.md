@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- UI kit lives in src/components/mc (kit, sheet, shell, charts, forms); pages compose it instead of ad-hoc styles. Why: one consistent design system.
+- Every overlay uses ResponsiveSheet (Dialog on desktop, vaul Drawer on mobile). Why: native feel on each form factor.
+- Hospital SPA routes live under src/routes/app, platform control under src/routes/platform, each with a route.tsx layout wrapping AppShell. Why: two products, one shell.
+- Data is demo data in src/lib/mock.ts with local state; swap for Lovable Cloud queries when wiring a backend. Why: UI/UX remake first.
